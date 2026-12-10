@@ -1,0 +1,88 @@
+# Core Hyprland / Wayland stack
+hyprland
+hyprlock
+hypridle
+hyprpaper
+hyprpolkitagent
+hyprsunset
+swayidle
+xdg-desktop-portal-hyprland
+xorg-xwayland
+
+# Bar, launcher, notifications, OSD
+waybar
+fuzzel
+mako
+wob
+
+# Terminal, shell, editor, CLI utilities
+kitty
+fish
+neovim
+btop
+lazygit
+yazi
+ripgrep
+fastfetch
+git
+
+# Screenshots, screen recording, clipboard, GIF conversion
+grim
+slurp
+wl-clipboard
+cliphist
+wf-recorder
+ffmpeg
+imagemagick
+gtk3
+gtk-layer-shell
+gcc
+pkgconf
+
+# TUI system popups & hardware controls
+impala
+bluetui
+wiremix
+pavucontrol
+brightnessctl
+playerctl
+power-profiles-daemon
+upower
+udiskie
+fprintd
+python
+python-textual
+
+# Fonts & file manager
+ttf-jetbrains-mono-nerd
+ttf-meslo-nerd
+awesome-terminal-fonts
+noto-fonts
+noto-fonts-emoji
+dolphin
+loupe
+
+# Scripts and Waybar modules
+jq
+curl
+libnotify
+upower
+power-profiles-daemon
+brightnessctl
+playerctl
+wireplumber
+fprintd
+
+# Networking (Waybar network module talks to iwd; wifi-picker uses NetworkManager)
+iwd
+impala
+networkmanager
+
+# Python for Waybar TUI popups
+python
+python-textual
+python-dbus
+
+# Optional, install by hand if you use them:
+#   wireguard-tools  - WireGuard toggle in the power/network popups
+#   ollama           - AI icon suggestions in app-icons

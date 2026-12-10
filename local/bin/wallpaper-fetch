@@ -1,0 +1,24 @@
+#!/bin/bash
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+mkdir -p "$WALLPAPER_DIR"
+
+# Skip if a wallpaper was downloaded in the last 7 days
+if find "$WALLPAPER_DIR" -type f \( -name "*.jpg" -o -name "*.png" -o -name "*.jpeg" -o -name "*.webp" \) -mtime -7 | grep -q .; then
+    exit 0
+fi
+
+# Skip if offline
+if ! curl --silent --connect-timeout 5 --head https://wallhaven.cc > /dev/null 2>&1; then
+    exit 0
+fi
+
+RESPONSE=$(curl --silent "https://wallhaven.cc/api/v1/search?categories=110&purity=100&atleast=1920x1080&sorting=random&page=$((RANDOM % 10 + 1))")
+URL=$(echo "$RESPONSE" | jq -r '.data[0].path // empty')
+
+if [ -z "$URL" ]; then
+    exit 1
+fi
+
+FILENAME="wallhaven-$(date +%Y%m%d)-$(basename "$URL")"
+curl --silent -o "$WALLPAPER_DIR/$FILENAME" "$URL" && \
+    echo "Downloaded: $FILENAME"

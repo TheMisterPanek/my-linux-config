@@ -1,0 +1,42 @@
+{
+  "waybar": {
+    "format": "{id}{windows}",
+    "on-click": "activate",
+    "sort-by-number": true,
+    "window-rewrite-default": " 󰣆"
+  },
+  "ollama": {
+    "enabled": true,
+    "model": "qwen3:4b-instruct",
+    "url": "http://127.0.0.1:11434/api/generate",
+    "timeout_sec": 20
+  },
+  "priority_rules": {
+    "class<kitty> title<.*[Cc]laude.*>": "󰚩",
+    "class<kitty> title<.*nvim.*>": "",
+    "class<kitty> title<.*yazi.*>": "󰉋",
+    "class<kitty>": "󰄛",
+    "class<impala>": "󰖩",
+    "class<bluetui>": "󰂯",
+    "class<wiremix>": "󰕾",
+    "class<firefox>": "󰈹",
+    "class<chrome-agimnkijcaahngcdmfeangaknmldooml-Default>": "󰗃",
+    "class<chrome-majiogicmcnmdhhlgmkahaleckhjbmlk-Default>": "󰭹",
+    "class<[Cc]hromium>": "󰊯",
+    "class<[Gg]oogle-chrome>": "󰊯",
+    "class<[Dd]iscord>": "",
+    "class<.*[Tt]elegram.*>": "",
+    "class<[Oo]bsidian>": "󰺿",
+    "class<md\\.obsidian\\.Obsidian>": "󰺿",
+    "class<zcode>": "󰨞",
+    "class<[Zz][Cc]ode>": "󰨞",
+    "class<code(-url-handler|-oss)?>": "󰨞",
+    "class<dev\\.zed\\.Zed>": "󰅴",
+    "class<[Gg]odot.*>": "󰊱",
+    "class<steam>": "󰓓"
+  },
+  "fallback_regex_rules": {
+    "class<chrome-.*>": "󰊯",
+    "class<steam_app_.*>": "󰊗"
+  }
+}

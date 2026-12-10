@@ -1,0 +1,113 @@
+{
+    "include": ["~/.config/waybar/workspaces-icons.jsonc"],
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 0,
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["custom/media"],
+    "modules-right": ["custom/gif-convert", "tray", "group/connections", "custom/battery", "pulseaudio", "hyprland/language", "clock", "custom/power"],
+
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 60,
+        "separate-outputs": true
+    },
+
+    "memory": {
+        "format": "󰍛 {used:0.1f}G",
+        "interval": 5,
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 {volume}%",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "kitty --class wiremix wiremix",
+        "tooltip": false
+    },
+
+    "tray": {
+        "spacing": 6
+    },
+
+    "custom/battery": {
+        "exec": "~/.config/waybar/battery.sh",
+        "return-type": "json",
+        "interval": 10,
+        "signal": 10,
+        "on-click": "~/.config/waybar/cycle_power_profile.sh",
+        "on-click-right": "~/.config/waybar/launch_tui_popup.sh battery 46c 11c ~/.config/waybar/battery_menu.py"
+    },
+
+    "group/connections": {
+        "orientation": "horizontal",
+        "modules": [
+            "bluetooth",
+            "custom/network"
+        ]
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱 {device_alias}",
+        "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\n{num_connections} connected\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "kitty --class bluetui bluetui"
+    },
+
+    "custom/network": {
+        "exec": "~/.config/waybar/network.py",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 9,
+        "on-click": "kitty --class impala impala",
+        "on-click-right": "~/.config/waybar/launch_tui_popup.sh network 46c 11c ~/.config/waybar/network_menu.py",
+        "tooltip": true
+    },
+
+    "custom/media": {
+        "exec": "~/.config/waybar/media.sh",
+        "interval": 2,
+        "tooltip": false,
+        "on-click": "playerctl play-pause"
+    },
+
+    "custom/gif-convert": {
+        "exec": "~/.config/waybar/gif-convert-status.sh",
+        "return-type": "json",
+        "interval": 3,
+        "signal": 8,
+        "on-click": "~/.config/waybar/gif-convert-cancel.sh",
+        "tooltip": true
+    },
+
+    "custom/gpu": {
+        "exec": "~/.config/waybar/gpu.sh",
+        "interval": 3,
+        "tooltip": false
+    },
+
+    "hyprland/language": {
+        "format": "{short}",
+        "keyboard-name": "at-translated-set-2-keyboard",
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "󰃰 {:%H:%M}",
+        "format-alt": "󰃰 {:%a %d %b  %H:%M}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+
+    "custom/power": {
+        "format": "󰐥",
+        "on-click": "~/.config/waybar/launch_power_menu.sh",
+        "tooltip": false
+    }
+}

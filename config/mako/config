@@ -1,0 +1,32 @@
+background-color=#1a1b26
+text-color=#c0caf5
+border-color=#7aa2f7
+progress-color=over #24283b
+
+border-size=2
+border-radius=8
+width=360
+height=120
+padding=14
+margin=10
+
+font=MesloLGS Nerd Font 11
+default-timeout=5000
+max-visible=5
+layer=overlay
+group-by=app-name
+
+on-button-left=dismiss
+on-button-right=invoke-default-action
+on-button-middle=dismiss-all
+on-touch=dismiss
+
+[urgency=low]
+border-color=#565f89
+
+[urgency=normal]
+border-color=#7aa2f7
+
+[urgency=high]
+border-color=#f7768e
+text-color=#f7768e

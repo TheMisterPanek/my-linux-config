@@ -1,0 +1,31 @@
+[Desktop Entry]
+Type=Service
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/ogg;video/x-flv;video/avi;video/mpeg;video/*;
+Actions=ConvertToGif;ConvertToGifHQ;ConvertToGifSmall;ConvertToGifSmooth;
+X-KDE-Submenu=Конвертировать в GIF
+X-KDE-Submenu[en]=Convert to GIF
+X-KDE-Priority=TopLevel
+
+[Desktop Action ConvertToGif]
+Name=Оптимальный GIF (720p, 15 fps)
+Name[en]=Optimal GIF (720p, 15 fps)
+Icon=image-gif
+Exec=~/.local/bin/video-to-gif.sh --mode=standard %F
+
+[Desktop Action ConvertToGifHQ]
+Name=Высокое качество (Ориг. разрешение / FPS)
+Name[en]=High Quality (Original Resolution / FPS)
+Icon=image-gif
+Exec=~/.local/bin/video-to-gif.sh --mode=hq %F
+
+[Desktop Action ConvertToGifSmall]
+Name=Компактный (480p, 12 fps)
+Name[en]=Compact GIF (480p, 12 fps)
+Icon=image-gif
+Exec=~/.local/bin/video-to-gif.sh --mode=small %F
+
+[Desktop Action ConvertToGifSmooth]
+Name=Плавный (480p, 24 fps, сжатая картинка)
+Name[en]=Smooth (480p, 24 fps, compressed image)
+Icon=image-gif
+Exec=~/.local/bin/video-to-gif.sh --mode=smooth %F

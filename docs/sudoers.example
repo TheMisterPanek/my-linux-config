@@ -1,0 +1,14 @@
+# Lets the Waybar popups change battery charge thresholds and toggle WireGuard without a password.
+# Install:   sudo visudo -f /etc/sudoers.d/waybar-popups
+# Replace YOURUSER with your login, BAT0 with your battery and wg0 with your WireGuard interface.
+# Grant only the commands you actually use; never use ALL here.
+
+YOURUSER ALL=(root) NOPASSWD: /usr/bin/tee /sys/class/power_supply/BAT0/charge_control_start_threshold
+YOURUSER ALL=(root) NOPASSWD: /usr/bin/tee /sys/class/power_supply/BAT0/charge_control_end_threshold
+
+YOURUSER ALL=(root) NOPASSWD: /usr/bin/systemctl start wg-quick@wg0.service, /usr/bin/systemctl stop wg-quick@wg0.service
+YOURUSER ALL=(root) NOPASSWD: /usr/bin/systemctl stop wg-quick@wg0-ws.service
+
+# Only if you run the iwd-autovpn service (trusted Wi-Fi networks in the network popup):
+# YOURUSER ALL=(root) NOPASSWD: /usr/bin/systemctl restart iwd-autovpn.service
+# YOURUSER ALL=(root) NOPASSWD: /usr/bin/install -m 644 /home/YOURUSER/.config/autovpn/trusted-ssids.conf /etc/wireguard/trusted-ssids.conf

@@ -1,0 +1,11 @@
+*.bak
+*.log
+*.cache
+__pycache__/
+config/app-icons/cache.json
+config/fish/fish_variables
+.env
+.env.*
+*.local.*
+# created by install.sh, points at ~/.cache/wal/colors-waybar.css
+config/waybar/colors-waybar.css

@@ -1,0 +1,84 @@
+#!/bin/bash
+WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+CONFIG="$HOME/.config/hypr/hyprpaper.conf"
+MONITOR="${HYPRPAPER_MONITOR:-eDP-1}"
+
+# Filters
+CATEGORIES="100"          # 100=General only, 110=General+Anime, 111=All
+PURITY="100"              # SFW only
+SORTING="toplist"         # random | toplist | date_added | views | favorites
+ATLEAST="1920x1080"
+RATIOS="16x9,16x10"
+INCLUDE_TAGS="minimalism"
+EXCLUDE_TAGS="-anime -manga -cartoon -meme -drawing -illustration -vector"
+COLORS="1a1b2e"           # dominant color: Tokyo Night background (dark navy-blue)
+MIN_SIZE_BYTES=200000     # skip tiny/corrupt downloads
+MAX_AGE_DAYS=7            # keep wallpapers for this many days
+FALLBACK_IMAGES=(
+    "$WALLPAPER_DIR/wallhaven-1779302598.jpg"
+    "$WALLPAPER_DIR/wallhaven-20260521-wallhaven-4lmyel.jpg"
+)
+
+mkdir -p "$WALLPAPER_DIR"
+
+# Remove wallpapers older than MAX_AGE_DAYS, but protect fallbacks
+FALLBACK_PATTERN=$(printf '%s\n' "${FALLBACK_IMAGES[@]}" | sed 's|.*/||' | paste -sd '|')
+find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) -mtime +${MAX_AGE_DAYS} | grep -Ev "$FALLBACK_PATTERN" | xargs -r rm -f
+
+# Reuse a recent wallpaper if one exists
+IMAGE=$(find "$WALLPAPER_DIR" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" \) | shuf -n1)
+
+# Only download when the pool is empty
+if [[ -z "$IMAGE" ]]; then
+    Q="${INCLUDE_TAGS}+${EXCLUDE_TAGS// /+}"
+    API="https://wallhaven.cc/api/v1/search?sorting=${SORTING}&purity=${PURITY}&categories=${CATEGORIES}&atleast=${ATLEAST}&ratios=${RATIOS}&colors=${COLORS}&q=${Q}"
+
+    # Retry up to 5 times waiting for network (common at boot)
+    for _ in 1 2 3 4 5; do
+        response=$(curl -sf --max-time 15 "$API" 2>/dev/null)
+        [[ -n "$response" ]] && break
+        sleep 3
+    done
+
+    if [[ -n "$response" ]]; then
+        while IFS= read -r url; do
+            [[ -z "$url" || "$url" == "null" ]] && continue
+
+            ext="${url##*.}"
+            tmpfile=$(mktemp "/tmp/wallpaper-XXXXXX.${ext}")
+
+            if curl -sf --max-time 60 "$url" -o "$tmpfile" 2>/dev/null; then
+                size=$(stat -c%s "$tmpfile" 2>/dev/null || echo 0)
+                if [[ "$size" -ge "$MIN_SIZE_BYTES" ]]; then
+                    dest="$WALLPAPER_DIR/wallhaven-$(date +%s).${ext}"
+                    mv "$tmpfile" "$dest"
+                    IMAGE="$dest"
+                    break
+                fi
+            fi
+
+            rm -f "$tmpfile"
+        done < <(echo "$response" | jq -r '.data[:5][].path' 2>/dev/null)
+    fi
+fi
+
+if [[ -z "$IMAGE" ]]; then
+    for f in "${FALLBACK_IMAGES[@]}"; do
+        [[ -f "$f" ]] && IMAGE="$f" && break
+    done
+fi
+
+if [[ -z "$IMAGE" ]]; then
+    echo "hyprpaper-random: no wallpaper available, hyprpaper will not start" >&2
+    exit 1
+fi
+
+cat > "$CONFIG" <<EOF
+wallpaper {
+    monitor = $MONITOR
+    path = $IMAGE
+    fit_mode = cover
+}
+EOF
+
+exec hyprpaper

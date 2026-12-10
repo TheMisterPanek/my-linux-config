@@ -1,0 +1,129 @@
+@import url("colors-waybar.css"); /* symlink to ~/.cache/wal/colors-waybar.css, created by install.sh */
+
+* {
+    font-family: "MesloLGS Nerd Font", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @background;
+    color: @foreground;
+}
+
+/* ── Workspaces ── */
+#workspaces {
+    background: mix(@background, @foreground, 0.15);
+    border-radius: 8px;
+    margin: 4px 0 4px 8px;
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: @color7;
+    background: transparent;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+    color: @color4;
+    background: alpha(@color4, 0.15);
+}
+
+#workspaces button:hover {
+    color: @foreground;
+    background: alpha(@color4, 0.10);
+}
+
+#workspaces button.urgent {
+    color: @color1;
+    background: alpha(@color1, 0.15);
+}
+
+/* ── Window title ── */
+#window {
+    color: @color7;
+}
+
+/* ── Right modules — shared pill ── */
+#tray,
+#connections,
+#network,
+#temperature,
+#custom-battery,
+#cpu,
+#memory,
+#custom-gpu,
+#custom-gif-convert,
+#pulseaudio,
+#language,
+#clock,
+#custom-power {
+    background: mix(@background, @foreground, 0.15);
+    border-radius: 8px;
+    padding: 0 12px;
+    margin: 4px 2px;
+}
+
+#tray {
+    padding: 0 8px;
+}
+
+#connections {
+    padding: 0;
+}
+
+#connections #bluetooth {
+    padding: 0 6px 0 12px;
+}
+
+#connections #custom-network {
+    padding: 0 12px 0 6px;
+}
+
+#clock {
+    margin-right: 8px;
+}
+
+/* ── Colors ── */
+#network        { color: @color4; }
+#custom-network { color: @color4; }
+#custom-network.disconnected { color: @color8; }
+#bluetooth      { color: @color4; }
+#temperature    { color: @color3; }
+#temperature.critical { color: @color1; }
+#custom-battery        { color: @color2; }
+#custom-battery.high   { color: @color2; }
+#custom-battery.warning { color: @color3; }
+#custom-battery.low    { color: @color1; }
+#cpu            { color: @color2; }
+#memory         { color: @color6; }
+#custom-gpu     { color: @color5; }
+#pulseaudio     { color: @color3; }
+#pulseaudio.muted  { color: @color8; }
+#language       { color: @color5; }
+#clock          { color: @color4; }
+#custom-power   { color: @color1; margin-right: 8px; }
+
+/* ── GIF conversion in progress ── */
+#custom-gif-convert.active {
+    color: @color3;
+    animation-name: gif-convert-blink;
+    animation-duration: 1s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes gif-convert-blink {
+    to {
+        color: @background;
+        background: @color3;
+    }
+}

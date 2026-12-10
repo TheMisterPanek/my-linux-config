@@ -1,0 +1,37 @@
+#!/bin/bash
+
+CURRENT=$(nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d: -f2)
+
+NETWORKS=$(nmcli -t -f ssid,signal,security dev wifi list --rescan yes | awk -F: '
+    !seen[$1]++ && $1 != "" {
+        sig = $2 + 0
+        if (sig >= 75) bar = "▂▄▆█"
+        else if (sig >= 50) bar = "▂▄▆_"
+        else if (sig >= 25) bar = "▂▄__"
+        else bar = "▂___"
+        lock = ($3 != "--" && $3 != "") ? " 󰌾" : " 󰌿"
+        active = ($1 == CURRENT) ? " *" : ""
+        printf "%s  %s%s%s\n", bar, $1, lock, active
+    }
+' CURRENT="$CURRENT" | sort)
+
+CHOICE=$(printf '%s\n' "$NETWORKS" | fuzzel --dmenu --prompt "Wi-Fi: ")
+[ -z "$CHOICE" ] && exit 0
+
+SSID=$(echo "$CHOICE" | sed 's/^[▂▄▆█_ ]*  //' | sed 's/ 󰌾.*//' | sed 's/ 󰌿.*//')
+
+# Try saved connection first
+if nmcli con up "$SSID" 2>/dev/null; then
+    notify-send "WiFi" "Connected to $SSID"
+    exit 0
+fi
+
+PASS=$(fuzzel --dmenu --password --prompt-only "Password for $SSID: " </dev/null)
+[ -z "$PASS" ] && exit 0
+
+# Pass the password on stdin (--ask) so it never shows up in the process list.
+if printf '%s\n' "$PASS" | nmcli --ask dev wifi connect "$SSID"; then
+    notify-send "WiFi" "Connected to $SSID"
+else
+    notify-send "WiFi" "Failed to connect to $SSID" --urgency=critical
+fi

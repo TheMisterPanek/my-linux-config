@@ -1,0 +1,13 @@
+[Unit]
+Description=Synchronously lock screen with hyprlock before sleep
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/swayidle -w before-sleep '%h/.config/hypr/hyprlock-before-sleep.sh' after-resume '%h/.config/hypr/monitors.sh on'
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

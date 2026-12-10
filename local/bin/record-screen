@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+# Check if wf-recorder is already running
+if pidof wf-recorder >/dev/null; then
+    killall -s SIGINT wf-recorder
+    notify-send -t 3000 -i media-record "Запись экрана" "Запись остановлена и сохранена в ~/Videos"
+    exit 0
+fi
+
+OUTPUT_DIR="${HOME}/Videos"
+mkdir -p "$OUTPUT_DIR"
+FILENAME="${OUTPUT_DIR}/recording_$(date +'%Y-%m-%d_%H-%M-%S').mp4"
+
+MODE="${1:-area}"
+
+if [ "$MODE" = "screen" ]; then
+    notify-send -t 2000 -i media-record "Запись экрана" "Запись всего экрана началась..."
+    wf-recorder -a -f "$FILENAME"
+else
+    GEOM=$(slurp)
+    if [ -z "$GEOM" ]; then
+        exit 0
+    fi
+    notify-send -t 2000 -i media-record "Запись экрана" "Запись области началась..."
+    wf-recorder -a -g "$GEOM" -f "$FILENAME"
+fi
